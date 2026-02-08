@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mithun ❤️ Doomaketu</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  max-width:360px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+button{
+  margin-top:15px;
+  padding:12px 20px;
+  font-size:16px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+.hidden{display:none;}
+.hearts span{
+  position:absolute;
+  bottom:-20px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="s1">
+<h2>Hey Doomaketu 💖</h2>
+<p>From <b>Nov 2, 2023</b> till today,<br>every moment with you is my favorite.</p>
+<button onclick="go(1,2)">Continue 💌</button>
+</div>
+
+<div class="card hidden" id="s2">
+<h2>Tiny Love Game 🎮</h2>
+<p id="score">Love points: 0 / 3</p>
+<button onclick="add()">Collect ❤️</button>
+</div>
+
+<div class="card hidden" id="s3">
+<h2>Play Our Song 🎶</h2>
+
+<!-- VISIBLE PLAYER (THIS WORKS) -->
+<iframe width="100%" height="180"
+src="https://www.youtube.com/embed/9r-tT5IN0vg?start=54"
+allow="autoplay; encrypted-media"
+allowfullscreen></iframe>
+
+<button onclick="yes()">YES 💕</button>
+<button id="always" class="hidden" onclick="final()">ALWAYS YES 💍</button>
+</div>
+
+<div class="card hidden" id="s4">
+<h2>💍 She said ALWAYS YES 💖</h2>
+<p>Doomaketu,<br>You are my today, tomorrow & forever.</p>
+<p><b>— Mithun ❤️</b></p>
+</div>
+
+<div class="hearts" id="h"></div>
+
+<script>
+let sc=0;
+function go(a,b){
+  document.getElementById('s'+a).classList.add('hidden');
+  document.getElementById('s'+b).classList.remove('hidden');
+}
+function add(){
+  sc++;
+  document.getElementById('score').innerText=`Love points: ${sc} / 3`;
+  heart();
+  if(sc>=3) go(2,3);
+}
+function yes(){
+  document.getElementById('always').classList.remove('hidden');
+}
+function final(){
+  go(3,4);
+  for(let i=0;i<30;i++) heart();
+}
+function heart(){
+  let s=document.createElement('span');
+  s.innerText='❤️';
+  s.style.left=Math.random()*100+'vw';
+  s.style.fontSize='20px';
+  document.getElementById('h').appendChild(s);
+  setTimeout(()=>s.remove(),6000);
+}
+</script>
+
+</body>
+</html>
